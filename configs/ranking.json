@@ -1,0 +1,15 @@
+{
+  "candidates": 96,
+  "min_match": 0.84,
+  "strong_match": 0.96,
+  "margin": 0.003,
+  "variants": {
+    "close-small": "xmark",
+    "close-large": "xmark",
+    "xmark-large": "xmark",
+    "plus-large": "plus",
+    "plus-small": "plus",
+    "minus-large": "minus",
+    "minus-small": "minus"
+  }
+}

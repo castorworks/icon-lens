@@ -1,0 +1,70 @@
+{
+  "revision": "30edee7e14f961e5612871bb74f559bbf3fa15f5",
+  "libraries": {
+    "fluent": {
+      "sha256": "2ae913ee2cc1aef42a24e825ca96d48b4e1cfbcd803950be0c85b63c3c89a274",
+      "license_url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/LICENSE",
+      "license_sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f"
+    },
+    "material-symbols": {
+      "sha256": "fe05ed3cb05de34a271a4f669474683dfd7f07824a92ad5e22031963dc3761df",
+      "license_url": "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/LICENSE",
+      "license_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "lucide": {
+      "sha256": "c800a4758e25f91c4d8712fb7a8a31ae084b7ff3dc69153f6f7aacb1824046fa",
+      "license_url": "https://raw.githubusercontent.com/lucide-icons/lucide/92e9f3192b35c5ef10375626234e68bf29afde52/LICENSE",
+      "license_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    "ant-design": {
+      "sha256": "c575d431a221f2da310b7b871a9943b1780fd24c39cc9d0571c0cdd947f933cc",
+      "license_url": "https://raw.githubusercontent.com/ant-design/ant-design-icons/7f2516ac91226d2b41f93b35cb5197c8d94f7189/LICENSE",
+      "license_sha256": "5d367fb0a07340571542eb4ee8eb1add62d37b71bad6786a57c2e9a86bf76c70"
+    },
+    "ep": {
+      "sha256": "e8687b610c5fc5cfffdbb7355cb288ab853bfa9bd87cdc37f421e816aeb082cc",
+      "license_url": "https://raw.githubusercontent.com/element-plus/element-plus-icons/e9cb3c980a07eeb8c320bb39e9a2fe2217e0a258/LICENSE",
+      "license_sha256": "5db4ebb3abd8353774ae148723ccc14087d6dab99473f77a7b799b55defd8dfe"
+    },
+    "ph": {
+      "sha256": "c530113dab503dae58492e46cad79c7bb3e4d6fbe85b1c181e7c6208cbfa28f8",
+      "license_url": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/LICENSE",
+      "license_sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
+    },
+    "tabler": {
+      "sha256": "e7f3ad051e95e289ec255012352c2b97a527acd1270b8f24029c736346c71b83",
+      "license_url": "https://raw.githubusercontent.com/tabler/tabler-icons/8274fc637765c4219ff3c33bbba3a316d6fd7a3c/LICENSE",
+      "license_sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+    },
+    "mdi": {
+      "sha256": "cf9b89dda466f1c384af19d3c7bf835c3c1e75eccf313f7821ac48c14f2c8c7b",
+      "license_url": "https://raw.githubusercontent.com/Templarian/MaterialDesign/2424e748e0cc63ab7b9c095a099b9fe239b737c0/LICENSE",
+      "license_sha256": "3bae6305bcaa6d10219b999f65c342034c2d40b1c0e8567fa08605e73ccba829"
+    },
+    "bi": {
+      "sha256": "c8500368e5848ec5958d15e38fd33f61a9d3c7a00dbc516b78a0703c629e35d7",
+      "license_url": "https://raw.githubusercontent.com/twbs/icons/6cfbca3118744b2f112eec7620aaf6fd0ec11465/LICENSE",
+      "license_sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
+    },
+    "heroicons": {
+      "sha256": "fca0072086b18fbdf36fb61eeb6c58eacaa37209268cc7754c0c01762df721e7",
+      "license_url": "https://raw.githubusercontent.com/tailwindlabs/heroicons/616b7a4dbbf3d011760af8066262cd5c6b3868f3/LICENSE",
+      "license_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    "carbon": {
+      "sha256": "5c30c50563f546ec04487cf241339109a927807b7fe1fe83bc2dca3c95379257",
+      "license_url": "https://raw.githubusercontent.com/carbon-design-system/carbon/b676983f4e0ae6be892301676ffdafae900d7f9f/LICENSE",
+      "license_sha256": "037b3e9eaff51477b270e9082f54b99175e4dd893548654f00995045b68294b8"
+    },
+    "ion": {
+      "sha256": "ad71964f961c2e8b7343e9770ad81690211ba659e11e76dd05c7c224ca97c512",
+      "license_url": "https://raw.githubusercontent.com/ionic-team/ionicons/89cba595a74a36596b7e3a461474bb517a9685a1/LICENSE",
+      "license_sha256": "c89dabc60b2e4e1a04b33bd7010b5a56bb4725ffe8c00d793a5ae009fbbfebd8"
+    },
+    "codicon": {
+      "sha256": "952d505fde62fb10f1d65be59d1d835169c96d06fb56d0b9b693424304707244",
+      "license_url": "https://raw.githubusercontent.com/microsoft/vscode-codicons/43b423c3ded35014a55a6628197aa4d7689c6e06/LICENSE",
+      "license_sha256": "af5e030844efddbc7ab00dcfea8b019703753d4d9f5172d727c533a492aec665"
+    }
+  }
+}

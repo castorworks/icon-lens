@@ -1,0 +1,427 @@
+#lab {
+  width: min(1220px, 96vw);
+  max-height: 94dvh;
+  padding: 0;
+  background: #f5f8fa;
+}
+.labTop {
+  padding: 15px 23px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.labTop h1 {
+  font-size: 19px;
+  margin: 0;
+}
+#labInfo,
+small,
+#legend,
+#logDetail,
+#labMessage {
+  color: #53677a;
+  font-size: 12px;
+}
+#labScroll {
+  max-height: calc(94dvh - 70px);
+  overflow: auto;
+  padding: 18px 22px 24px;
+}
+.labSetup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  gap: 30px;
+}
+.actions {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+.actions p {
+  margin-bottom: 0;
+}
+#trainMode {
+  flex: 1;
+}
+#trainNow {
+  padding-inline: 22px;
+}
+.bar {
+  height: 9px;
+  background: #dce4ec;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 14px 0 9px;
+}
+#trainBar {
+  height: 100%;
+  background: #128566;
+}
+#trainCount,
+#testCount {
+  color: #14785c;
+  font-weight: 600;
+  font-size: 13px;
+}
+#testCount {
+  color: #475fa9;
+}
+#capture {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#captureNotice {
+  text-align: center;
+  width: 360px;
+  padding: 26px;
+}
+#countdown {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--green);
+  margin: 12px;
+}
+.upload .hint {
+  font-size: 12px;
+  margin: 19px 0 0;
+}
+#lab select {
+  border: 1px solid #d2dce5;
+  background: white;
+  padding: 8px;
+  border-radius: 7px;
+  font: inherit;
+  color: inherit;
+  max-width: 42vw;
+}
+#lab button,
+#lab select {
+  font-size: 13px;
+}
+.runsHead {
+  margin: 19px 0 11px;
+}
+#runDetail,
+#comparison {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+}
+#runDetail {
+  font-size: 13px;
+}
+#runInfo {
+  margin: 0 0 6px;
+}
+#runProgress {
+  flex: 1;
+  accent-color: var(--green);
+  height: 10px;
+}
+#logDetail {
+  margin-top: 10px;
+}
+summary {
+  cursor: pointer;
+}
+#log {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #152539;
+  color: #dee8f3;
+  border-radius: 6px;
+  padding: 10px;
+  max-height: 160px;
+  overflow: auto;
+}
+#labMessage:not(:empty) {
+  margin: 14px 0;
+  padding: 10px;
+  background: #fff5d9;
+  color: #865509;
+  border-radius: 7px;
+}
+#comparison {
+  margin-top: 12px;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+#metrics > div {
+  padding: 11px 13px;
+  background: #f3f7f9;
+  border-radius: 8px;
+}
+#metrics strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+#metrics .better {
+  color: var(--green);
+}
+#metrics .worse {
+  color: #bb4740;
+}
+.legend {
+  margin: 10px 0;
+}
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.compareGrid > div {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.compareLabel {
+  padding: 10px 13px;
+  font-size: 13px;
+}
+.view {
+  background: #e8eef3;
+  overflow: auto;
+  height: min(48vh, 520px);
+  display: flex;
+}
+.view canvas {
+  margin: auto;
+  flex: none;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.view.zoomed canvas {
+  max-width: none;
+  max-height: none;
+}
+#diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-size: 13px;
+  color: #43596b;
+  overflow-wrap: anywhere;
+}
+#diff div {
+  padding: 10px 0;
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  #metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .labSetup {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .actions {
+    border: none;
+    padding: 0;
+  }
+  #lab .row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  #labInfo {
+    display: none;
+  }
+  .compareGrid {
+    grid-template-columns: 1fr;
+  }
+}
+#versions {
+  margin-top: 14px;
+  border-radius: 12px;
+  border: 1px solid #c7dfd8;
+  background: white;
+  overflow: hidden;
+}
+.versionHead {
+  padding: 11px 17px;
+  background: #edf8f4;
+  flex-wrap: wrap;
+}
+.activeBadge {
+  padding: 4px 9px;
+  color: #056449;
+  font-size: 12px;
+  font-weight: 600;
+  background: #c7eddf;
+  border-radius: 6px;
+}
+#currentVersion {
+  font-weight: 600;
+}
+#versionStatus:not(:empty) {
+  padding: 10px 17px;
+  color: #224358;
+  font-size: 13px;
+}
+#versionList {
+  padding: 6px 17px 13px;
+}
+.versionTable {
+  max-height: 235px;
+  overflow: auto;
+}
+.versionTable table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.versionTable td,
+.versionTable th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.versionTable th {
+  position: sticky;
+  top: 0;
+  background: #f3f7f9;
+  color: #526478;
+  font-size: 12px;
+}
+.versionTable .current {
+  color: #056449;
+  background: #f6fcfa;
+  font-weight: 600;
+}
+.versionTable td:last-child,
+.versionTable th:last-child {
+  text-align: right;
+}
+#versionRows button {
+  margin-left: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+#versionRows .current button:disabled {
+  opacity: 1;
+  color: var(--green);
+  background: transparent;
+  border-color: transparent;
+}
+#eventsPanel {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #43596b;
+}
+#versionEvents {
+  max-height: 120px;
+  overflow: auto;
+}
+.runsHead,
+.compareLabel {
+  flex-wrap: wrap;
+}
+@media (max-height: 920px) {
+  #versionList .versionTable {
+    max-height: 160px;
+  }
+  #labScroll {
+    padding-top: 10px;
+  }
+  #lab .labSetup {
+    padding-block: 10px;
+  }
+  #lab .runsHead {
+    margin-top: 12px;
+  }
+}
+.compareLabel b {
+  font-size: 12px;
+}
+#lab .runsHead select {
+  max-width: 30vw;
+}
+#ranking {
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.rankHead,
+.rankPick,
+#rankProgress {
+  flex-wrap: wrap;
+}
+#rankSource {
+  padding: 4px 9px;
+  font-size: 12px;
+  color: #3d5776;
+  background: #eef3fa;
+  border-radius: 5px;
+}
+#rankPlan,
+#rankRule,
+#rankReason {
+  margin: 6px 0 0;
+}
+#rankNotice:not([hidden]),
+#rankErrors:not(:empty) {
+  margin-top: 10px;
+  padding: 9px 12px;
+  color: #75511a;
+  background: #fff7e6;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.rankPick {
+  background: #edf8f4;
+  color: #135544;
+  border: 1px solid #cbeadd;
+  border-radius: 8px;
+  margin: 12px 0;
+  padding: 12px 14px;
+}
+#rankRows td:nth-child(3),
+#rankRows td:nth-child(4),
+#rankRows td:nth-child(5) {
+  font-weight: 600;
+}
+#rankRows .winner {
+  color: #086249;
+  background: #f1fbf7;
+}
+#rankRows .winner td:first-child {
+  font-weight: 700;
+}
+#rankRows td:first-child {
+  text-align: center;
+}
+#rankMeter {
+  flex: 1;
+  accent-color: #087659;
+}
+#rankProgress {
+  padding-top: 10px;
+  color: #43596b;
+  font-size: 13px;
+}
+#ranking .versionTable {
+  max-height: 300px;
+}

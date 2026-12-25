@@ -1,0 +1,13 @@
+airbnb algolia alipay amazon android angular app-store audible aws bandcamp
+behance bilibili bitbucket bitcoin blackberry blogger bootstrap buffer chrome
+cloudflare codepen css3 debian deezer deviantart digg discord docker dribbble
+dropbox drupal edge ember etsy evernote facebook fedora figma firefox flickr
+flipboard foursquare git github gitlab golang goodreads google google-drive
+google-play hackerrank html5 instagram intercom invision jira keybase kickstarter
+laravel lastfm letterboxd line linkedin linux markdown mastodon medium meetup
+meta microsoft npm opera patreon paypal php pinterest pix playstation python
+qq quora react reddit redhat rust safari sass sketch skype slack snapchat
+soundcloud spotify stack-overflow steam strava stripe swift symfony telegram
+threads tiktok trello tumblr twitch twitter uber ubuntu unity unsplash upwork
+viber vimeo vk waze webflow weibo whatsapp windows wix wordpress xbox xing yahoo
+yandex yarn yelp youtube zhihu

@@ -1,0 +1,624 @@
+# 主名 | 中文 | 来源词（无前缀只作用于Iconify 库） | 额外检索词
+[操作]
+magnifying-glass|搜索|search magnify tabler:zoom|查找 放大镜 find
+magnifying-glass-plus|放大|zoom-in search-plus magnify-plus|放大查看
+magnifying-glass-minus|缩小|zoom-out search-minus magnify-minus
+gear|设置|settings setting cog gear-six cog-6-tooth cog-8-tooth settings-gear|齿轮 偏好设置 preferences
+sliders|调节|lucide:settings-2 ep:set-up tune codicon:settings settings-adjust adjustments-horizontal|参数
+house|首页|home house-simple|主页 房屋
+plus|添加|add|新增 新建 加号
+minus|减号|subtract material-symbols:remove bi:dash codicon:dash codicon:remove ion:remove|减去
+xmark|关闭|dismiss close lucide:x ph:x tabler:x bi:x bi:x-lg heroicons:x-mark|叉号 关掉
+check|确认|checkmark done ep:select bi:check-lg bi:check2|对勾 勾选 确定
+trash|删除|delete fa:trash-can trash-can trash-simple trash-bin bi:trash2 bi:trash3|垃圾桶 回收站 recycle-bin
+delete-left|退格|backspace lucide:delete|向左删除
+floppy-disk|保存|save content-save bi:floppy bi:floppy2|存盘
+pen-to-square|编辑|edit edit-square square-pen pencil-square|修改
+pen|钢笔
+pencil|铅笔|ep:edit-pen
+copy|复制|content-copy file-copy copy-document|拷贝
+paste|粘贴|content-paste clipboard-paste
+clipboard|剪贴板|clipboard-text
+scissors|剪切|content-cut cut scissor
+eraser|橡皮擦
+filter|筛选|filter-alt list-filter funnel|过滤 漏斗
+images|多张图片|material-symbols:filter image-multiple photo-library
+sort|排序|arrow-sort
+arrow-down-wide-short|降序|sort-descending
+arrow-up-wide-short|升序|sort-ascending
+print|打印|printer|打印机
+download|下载|arrow-download file-download arrow-down-tray
+upload|上传|arrow-upload file-upload arrow-up-tray
+cloud-arrow-up|云上传|cloud-upload ep:upload-filled
+cloud-arrow-down|云下载|cloud-download
+arrows-rotate|同步|sync arrow-sync lucide:refresh-cw fa:rotate arrow-path bi:arrow-repeat|刷新 refresh
+arrows-rotate-reverse|反向同步|lucide:refresh-ccw
+arrow-rotate-right|刷新|refresh reload arrow-clockwise rotate-cw fa:rotate-right|重新加载 顺时针旋转
+arrow-rotate-left|逆时针旋转|arrow-counterclockwise rotate-ccw fa:rotate-left
+action-undo|撤销|undo arrow-undo
+action-redo|重做|redo arrow-redo
+clock-rotate-left|历史记录|history rotate-ccw-clock|历史
+share-nodes|分享|share-alt lucide:share-2 material-symbols:share ep:share ph:share-network tabler:share mdi:share-variant bi:share heroicons:share carbon:share ion:share-social|共享
+share|转发|material-symbols:forward lucide:forward fluent:arrow-forward
+share-from-square|向外分享|fluent:share ph:share codicon:share
+arrow-up-from-bracket|向上分享|lucide:share ion:share tabler:share-2 bi:box-arrow-up
+paper-plane|发送|send ep:promotion paper-airplane|纸飞机
+link|链接|insert-link|超链接
+link-slash|断开链接|link-off link-broken unlink
+paperclip|附件|attach attach-file attachment paper-clip|回形针
+arrow-up-right-from-square|外部链接|open-in-new square-arrow-up-right-exit external-link open-external open-in-new-window arrow-top-right-on-square|新窗口打开
+expand|全屏|fullscreen full-screen
+compress|退出全屏|fullscreen-exit
+maximize|最大化
+minimize|最小化
+power-off|电源|power power-settings-new ep:switch-button|关机
+toggle-on|开关开启|ep:open
+toggle-off|开关关闭|ep:turn-off
+spinner|加载|loading loader loader-circle|载入
+ban|禁止|ant-design:stop material-symbols:block prohibited carbon:error
+[导航]
+bars|菜单|menu fluent:navigation ph:list bi:list heroicons:bars-3 tabler:menu-2|汉堡菜单 hamburger-menu
+list|列表|ant-design:bars ant-design:unordered-list
+list-ul|项目符号列表|text-bullet-list format-list-bulleted list-unordered list-bullets list-ul
+list-ol|有序列表|text-number-list format-list-numbered list-ordered
+grid|网格|grid-view apps lucide:grid-3x3
+grid-2|四宫格|ep:menu
+ellipsis|更多|more-horizontal more-horiz ep:more ph:dots-three tabler:dots dots-horizontal three-dots ellipsis-horizontal overflow-menu-horizontal|横向更多 水平省略号 dots-horizontal
+ellipsis-vertical|纵向更多|more-vertical more-vert ant-design:more dots-vertical dots-three-vertical three-dots-vertical overflow-menu-vertical|竖向更多 垂直省略号 dots-vertical
+tag-ellipsis|更多标签|material-symbols:more mdi:more
+arrow-left|向左|arrow-back ep:back|返回 back
+arrow-right|向右|material-symbols:arrow-forward ep:right ion:arrow-forward|前进
+arrow-up|向上|arrow-upward ep:top
+arrow-down|向下|arrow-downward ep:bottom
+chevron-left|左尖括号|ep:arrow-left keyboard-arrow-left
+chevron-right|右尖括号|ep:arrow-right keyboard-arrow-right
+chevron-up|上尖括号|ep:arrow-up keyboard-arrow-up expand-less
+chevron-down|下尖括号|ep:arrow-down keyboard-arrow-down expand-more
+caret-left|左三角|material-symbols:arrow-left
+caret-right|右三角|material-symbols:arrow-right
+caret-up|上三角|ep:caret-top arrow-drop-up
+caret-down|下三角|ep:caret-bottom arrow-drop-down
+chevrons-left|双左箭头|d-arrow-left chevron-double-left keyboard-double-arrow-left
+chevrons-right|双右箭头|d-arrow-right chevron-double-right keyboard-double-arrow-right
+chevrons-up|双上箭头|chevron-double-up keyboard-double-arrow-up
+chevrons-down|双下箭头|chevron-double-down keyboard-double-arrow-down
+right-left|左右交换|material-symbols:sync-alt swap-horiz arrow-swap-horizontal
+up-down|上下交换|swap-vert arrow-swap-vertical
+location-dot|位置|location location-on lucide:map-pin place-marker heroicons:map-pin ion:location|定位 地点
+map|地图
+compass|指南针
+globe|全球|global public language
+[状态]
+circle-check|圆形确认|check-circle checkmark-circle circle-check-big ep:success bi:check2-circle|成功
+circle-xmark|圆形关闭|close-circle dismiss-circle circle-close fa:circle-x material-symbols:cancel lucide:circle-x x-circle codicon:error|取消
+circle-plus|圆形添加|add-circle plus-circle
+circle-minus|圆形减号|minus-circle subtract-circle ep:remove remove-circle
+circle-info|信息|info-circle material-symbols:info fluent:info ep:info lucide:info ph:info mdi:information information-circle carbon:information codicon:info|提示
+info|信息字母|info-i ion:information
+circle-question|帮助|question-circle material-symbols:help lucide:circle-question-mark ep:question ph:question tabler:help carbon:help codicon:question question-mark-circle|常见问题
+life-ring|救生圈|ep:help life-buoy
+question|问号|question-mark ion:help
+circle-exclamation|错误|exclamation-circle error-circle circle-exclamation-point material-symbols:error ep:warning lucide:circle-alert carbon:warning|感叹号提示
+triangle-exclamation|警告|warning warning-amber warn-triangle triangle-alert triangle-exclamation-point alert-triangle mdi:alert|警示
+square-check|复选框|check-square checkmark-square check-box square-check-big ep:checked
+square-plus|方形添加|plus-square add-square add-box
+square-minus|方形减号|minus-square subtract-square
+square-xmark|方形关闭|close-square dismiss-square square-x fa:square-x
+circle|圆形
+square|正方形
+triangle|三角形
+diamond|菱形
+star|星标||收藏 星星
+star-half|半星
+heart|喜欢|material-symbols:favorite carbon:favorite|爱心 收藏
+heart-crack|心碎|heart-broken
+heart-pulse|心率|ecg-heart
+bookmark|书签||收藏
+flag|旗帜||标记
+thumbs-up|点赞|thumb-up like
+thumbs-down|点踩|thumb-down dislike
+eye|显示|visibility ep:view carbon:view|查看 可见 眼睛
+eye-slash|隐藏|visibility-off eye-off eye-invisible ep:hide view-off|不可见
+lock|锁定|lock-closed|上锁
+lock-open|解锁|unlock lock-open-right fa:unlock carbon:unlocked|开锁
+key|钥匙
+shield|盾牌
+shield-check|安全验证|verified-user
+fingerprint|指纹|fingerprint-pattern
+[账号与通信]
+user|用户|material-symbols:person fluent:person ep:avatar user-round bi:person mdi:account ion:person|个人 账号 头像 profile
+person|人形
+circle-user|用户头像|account-circle user-circle circle-user-round person-circle user-avatar codicon:account|个人中心
+user-group|双人|material-symbols:group fluent:people
+users|用户组|groups people-team team|多人 团队
+user-plus|添加用户|user-add person-add person-plus account-plus
+user-minus|移除用户|person-remove person-subtract user-remove account-minus
+user-xmark|删除用户|person-dismiss user-x user-delete
+user-check|已验证用户|person-checkmark person-check account-check
+user-pen|编辑用户|person-edit user-edit
+user-gear|用户设置|user-cog person-settings
+arrow-right-to-bracket|登录|login log-in sign-in box-arrow-in-right|登入
+arrow-right-from-bracket|退出登录|logout log-out sign-out box-arrow-right|登出 注销
+envelope|邮件|mail email ep:message|信封 邮箱
+envelope-open|打开邮件|mail-open mail-read drafts
+inbox|收件箱|mail-inbox ep:message-box
+bell|通知|notifications fluent:alert carbon:notification|铃铛 提醒
+bell-slash|关闭通知|notifications-off bell-off alert-off mute-notification
+bell-ring|响铃|notifications-active alert-on
+megaphone|公告|ant-design:notification campaign bullhorn
+siren|警报器|ant-design:alert
+comment|圆形对话|chat-round message-circle
+message|消息|chat-square message-square chat-bubble fluent:comment|对话 聊天 chat
+comments|多条评论|ant-design:comment forum messages-square
+comment-dots|评论气泡|ep:comment ant-design:message message-circle-more
+reply|回复|arrow-reply
+reply-all|全部回复|arrow-reply-all
+phone|电话|call phone-enabled|通话
+phone-slash|挂断|phone-off phone-disabled call-end
+mobile|手机|smartphone fluent:phone ep:iphone ep:cellphone bi:phone device-mobile|移动电话
+desktop|显示器|monitor desktop-windows
+laptop|笔记本电脑|laptop-mac laptop-windows
+tablet|平板电脑
+computer-mouse|鼠标|mouse
+keyboard|键盘
+wifi|无线网络||无线网
+bluetooth|蓝牙
+battery-full|满电
+bolt|闪电|lightning zap flash
+[文件与时间]
+file|文件|document insert-drive-file file-earmark
+file-lines|文档|file-text description document-text text-file
+file-plus|新建文件|file-add document-add note-add
+file-minus|移除文件|document-remove document-subtract
+file-xmark|删除文件|file-x document-delete document-dismiss
+file-check|文件确认|document-checkmark document-checked
+file-pen|编辑文件|document-edit file-edit edit-document
+file-magnifying-glass|搜索文件|file-search document-search
+file-image|图片文件|document-image
+file-pdf|PDF文件|picture-as-pdf document-pdf
+file-zipper|压缩文件|file-archive
+folder|文件夹
+folder-open|打开文件夹|folder-opened
+folder-plus|新建文件夹|folder-add create-new-folder
+folder-minus|移除文件夹|folder-remove folder-subtract
+folder-xmark|删除文件夹|folder-delete folder-x folder-dismiss
+folder-check|文件夹确认|folder-checked
+folder-magnifying-glass|搜索文件夹|folder-search
+folder-gear|文件夹设置|folder-cog folder-settings
+box-archive|归档|archive
+note-sticky|便签|sticky-note
+database|数据库
+cloud|云
+cloud-slash|云已断开|cloud-off
+calendar|日历|calendar-month calendar-today
+calendar-days|日期|calendar-days date-range
+calendar-check|日程确认|calendar-checkmark
+calendar-plus|添加日程|calendar-add
+calendar-minus|移除日程|calendar-remove calendar-subtract
+calendar-pen|编辑日程|calendar-edit edit-calendar
+clock|时间|schedule access-time carbon:time ion:time|时钟
+alarm-clock|闹钟|alarm
+stopwatch|秒表
+timer|计时器
+hourglass|沙漏
+[媒体]
+image|图片|photo picture|照片 图像
+camera|相机|photo-camera|拍照
+aperture|光圈|material-symbols:camera
+camera-web|网络摄像头|material-symbols:camera-video webcam
+video|视频|video-camera videocam
+film|电影|movie
+music|音乐|music-note fa:music-note
+microphone|麦克风|mic
+microphone-slash|麦克风静音|mic-off microphone-off ep:mute
+headphones|耳机|headphone
+volume-high|高音量|volume-up volume-2 speaker-2
+volume-low|低音量|volume-down volume-1 speaker-1
+volume-xmark|静音|volume-mute volume-x speaker-mute
+volume-off|关闭声音|speaker-off
+play|播放|play-arrow
+pause|暂停
+stop|停止
+circle-play|圆形播放|play-circle video-play
+circle-pause|圆形暂停|pause-circle video-pause
+circle-stop|圆形停止|stop-circle
+forward-fast|快进|fast-forward
+backward-fast|快退|fast-backward
+forward-step|下一首|skip-next next-track
+backward-step|上一首|skip-previous previous-track
+shuffle|随机播放
+repeat|循环播放|arrow-repeat-all
+[购物与工具]
+cart-shopping|购物车|shopping-cart cart shopping-trolley basket-cart
+bag-shopping|购物袋|shopping-bag ant-design:shopping
+basket-shopping|购物篮|shopping-basket
+store|商店|storefront
+credit-card|信用卡|payment
+wallet|钱包
+tag|标签|label price-tag
+tags|多个标签
+gift|礼物|present redeem
+percent|百分比|percentage
+building-columns|银行|account-balance bank
+chart-line|折线图|line-chart show-chart data-line
+chart-bar|条形图|bar-chart
+chart-pie|饼图|pie-chart
+chart-area|面积图|area-chart
+table|表格|table-chart
+code|代码
+terminal|终端
+bug|缺陷|bug-report
+wrench|扳手|build
+screwdriver-wrench|工具|tools
+lightbulb|灯泡|light-bulb
+palette|调色板
+paintbrush|画笔|paint-brush
+crop|裁剪
+bold|粗体|format-bold text-bold lucide:letter-b
+italic|斜体|format-italic text-italic
+underline|下划线|format-underlined text-underline
+strikethrough|删除线|format-strikethrough text-strikethrough
+align-left|左对齐|format-align-left text-align-left
+align-center|居中对齐|format-align-center text-align-center
+align-right|右对齐|format-align-right text-align-right
+align-justify|两端对齐|format-align-justify text-align-justify
+[品牌与物体]
+apple|苹果公司|ph:apple-logo tabler:brand-apple ion:logo-apple|苹果品牌
+apple-whole|苹果水果|lucide:apple ep:apple tabler:apple carbon:apple|水果苹果
+x|字母X
+x-twitter|X平台|ant-design:x ph:x-logo tabler:brand-x bi:twitter-x ion:logo-x carbon:logo-x|推特X
+line|LINE品牌
+straight-line|直线|fluent:line ant-design:line
+github|GitHub
+windows|Windows
+android|安卓
+google|谷歌
+weixin|微信|wechat
+weibo|微博
+qq|腾讯QQ
+alipay|支付宝
+sun|太阳|sunny light-mode
+moon|月亮|dark-mode
+mug-saucer|咖啡|coffee coffee-cup
+book|书籍
+book-open|打开书籍|menu-book
+car|汽车|directions-car
+bus|公交车|directions-bus
+train|火车
+plane|飞机|flight airplane
+bicycle|自行车|bike directions-bike
+building|建筑
+hospital|医院|local-hospital
+graduation-cap|毕业帽|academic-cap
+school|学校
+face-smile|笑脸|smile sentiment-satisfied
+face-frown|哭脸|frown sentiment-dissatisfied
+face-meh|无表情|meh sentiment-neutral
+[扩展操作]
+circle-arrow-left|圆形左箭头|arrow-circle-left
+circle-arrow-right|圆形右箭头|arrow-circle-right
+circle-arrow-up|圆形上箭头|arrow-circle-up
+circle-arrow-down|圆形下箭头|arrow-circle-down
+circle-chevron-left|圆形左尖括号|chevron-circle-left
+circle-chevron-right|圆形右尖括号|chevron-circle-right
+circle-chevron-up|圆形上尖括号|chevron-circle-up
+circle-chevron-down|圆形下尖括号|chevron-circle-down
+circle-heart|圆形爱心|heart-circle
+circle-ellipsis|圆形更多|more-circle ellipsis-horizontal-circle dots-three-circle
+circle-dollar|圆形美元|dollar-circle circle-dollar-sign
+circle-euro|圆形欧元|euro-circle
+dollar-sign|美元符号|dollar currency-dollar
+euro-sign|欧元符号|euro currency-euro
+arrow-pointer|鼠标指针|mouse-pointer cursor-default
+chart-column|柱状图|chart-no-axes-column
+square-arrow-up|方形上箭头|arrow-square-up
+square-arrow-down|方形下箭头|arrow-square-down
+square-arrow-left|方形左箭头|arrow-square-left
+square-arrow-right|方形右箭头|arrow-square-right
+chat|聊天气泡
+file-arrow-down|下载文件
+file-arrow-up|上传文件
+file-word|Word文件
+file-excel|Excel文件
+file-code|代码文件|document-code
+file-video|视频文件|document-video
+file-audio|音频文件|document-audio
+folder-zip|压缩文件夹
+folder-lock|加密文件夹
+user-lock|锁定用户|person-lock
+user-shield|用户防护|person-shield
+user-magnifying-glass|搜索用户|user-search person-search
+user-clock|用户时间|person-clock
+user-tag|用户标签|person-tag
+user-heart|关注用户|person-heart
+user-key|用户密钥|person-key
+user-slash|禁用用户|person-off user-off
+calendar-xmark|取消日程|calendar-x calendar-dismiss
+calendar-gear|日历设置|calendar-settings calendar-cog
+calendar-clock|日程时间
+calendar-magnifying-glass|搜索日程|calendar-search
+envelope-dot|未读邮件|mail-dot mail-unread
+envelope-plus|新建邮件|mail-add mail-plus
+envelope-circle-check|邮件确认|mail-check mail-checkmark
+envelope-open-text|阅读邮件|mail-open-text
+paper-plane-top|向右发送
+image-slash|图片不可用|image-off
+image-plus|添加图片|image-add
+camera-slash|关闭相机|camera-off
+video-slash|关闭视频|video-off videocam-off
+star-slash|取消星标|star-off
+heart-slash|取消喜欢|heart-off
+wifi-slash|断开无线网|wifi-off
+cloud-sync|云同步
+phone-arrow-down-left|来电|phone-incoming
+phone-arrow-up-right|去电|phone-outgoing
+headset|耳麦
+voicemail|语音信箱
+[设备与物品]
+backpack|背包
+badge|徽章
+barcode|条形码|bar-code
+bed|床
+border-left|左边框
+border-right|右边框
+border-top|上边框
+border-bottom|下边框
+box|箱子
+briefcase|公文包|work
+brush|刷子
+calculator|计算器
+crown|皇冠
+elevator|电梯
+files|多个文件|document-multiple
+gavel|法槌
+gif|动图
+handshake|握手
+hard-drive|硬盘|hdd hard-disk
+hexagon|六边形
+joystick|操纵杆
+medal|奖牌
+merge|合并
+microwave|微波炉
+notebook|笔记本
+radar|雷达
+receipt|收据
+refrigerator|冰箱
+road|道路
+rocket|火箭
+router|路由器
+scan|扫描
+shapes|形状
+shop|店铺
+signature|签名
+stamp|印章
+stethoscope|听诊器
+syringe|注射器
+timeline|时间线
+trophy|奖杯
+tv|电视|television
+umbrella|雨伞
+usb|USB接口
+watch|手表
+[常用扩展]
+rectangle-ad|广告|ad
+alarm-clock-plus|添加闹钟|alarm-plus alarm-add
+truck-medical|救护车|ambulance
+bath|浴缸|bathtub
+beer-mug-empty|啤酒|beer
+square-behance|Behance方标|behance-square
+salad|沙拉|bowl-salad
+cake-candles|生日蛋糕|cake
+car-burst|车辆碰撞|car-crash
+camera-cctv|监控摄像头|cctv
+candy-bar|巧克力棒|chocolate-bar
+clipboard-pen|编辑剪贴板|clipboard-edit
+comment-pen|编辑评论|comment-edit
+bell-concierge|服务铃|concierge-bell
+address-card|名片|contact-card
+compass-drafting|圆规|drafting-compass
+square-dribbble|Dribbble方标|dribbble-square
+eye-dropper|滴管|eyedropper
+fire-flame|火苗|flame
+utensils|餐具|fork-knife knife-fork fork-spoon
+earth-asia|亚洲地球|globe-asia
+square-google-plus|GooglePlus方标|google-plus-square
+burger|汉堡|hamburger
+helmet-safety|安全帽|hard-hat
+person-hiking|徒步|hiking
+house-heart|爱心房屋|home-heart
+hot-tub-person|泡澡|hot-tub
+indian-rupee-sign|印度卢比|indian-rupee
+brackets-round|圆括号|parentheses
+pen-ruler|绘图工具|pencil-ruler
+laptop-mobile|电脑和手机|phone-laptop
+square-play|方形播放|play-square
+square-reddit|Reddit方标|reddit-square
+person-sledding|雪橇|sledding
+comment-sms|短信|sms
+person-snowboarding|单板滑雪|snowboarding
+person-snowmobiling|雪地摩托|snowmobile
+bowl-hot|热汤|soup
+seedling|幼苗|sprout
+table-tennis-paddle-ball|乒乓球|table-tennis
+cloud-bolt|雷暴|thunderstorm
+turkish-lira-sign|土耳其里拉|turkish-lira
+square-twitter|推特方标|twitter-square
+washing-machine|洗衣机|washer
+wifi-weak|弱信号|lucide:wifi-low
+wifi-fair|中等信号|lucide:wifi-high
+book-dashed|书本模板|book-template
+circle-arrow-up-left-exit|左上方离开|arrow-up-left-from-circle
+shield-question-mark|安全疑问|shield-question
+airplay|隔空播放
+album|专辑
+anchor|锚
+apartment|公寓
+arrow-down-left|左下箭头|ep:bottom-left
+arrow-down-right|右下箭头|ep:bottom-right
+arrow-up-left|左上箭头|ep:top-left
+arrow-up-right|右上箭头|ep:top-right
+asterisk|星号
+balcony|阳台
+balloon|气球
+baseball|棒球|ep:football
+basketball|篮球
+battery-low|电量不足
+blender|搅拌机
+blinds|百叶窗
+bluetooth-connected|蓝牙已连接
+bluetooth-searching|搜索蓝牙
+bomb|炸弹
+border-all|所有边框
+border-inner|内部边框
+border-outer|外部边框
+bowl-chopsticks|碗筷
+brain|大脑
+brain-circuit|脑部电路
+briefcase-medical|医疗箱|medical-services
+broom|扫帚
+cable-car|缆车
+calendar-arrow-down|日历向下
+cannabis|大麻叶
+cast|投屏
+castle|城堡
+certificate|证书
+chess|国际象棋
+chess-bishop|国际象棋象
+chess-king|国际象棋王
+chess-knight|国际象棋马
+chess-pawn|国际象棋兵
+chess-queen|国际象棋后
+chess-rook|国际象棋车
+chrome|谷歌浏览器
+church|教堂
+circle-small|小圆圈
+closed-caption|隐藏式字幕
+clover|四叶草
+computer|计算机
+cookie|饼干
+copyright|版权
+dashboard|仪表盘
+database-search|数据库搜索
+door-open|开门
+drone|无人机
+dumbbell|哑铃
+egg|鸡蛋
+eject|弹出
+engine|发动机
+exclamation|感叹号|ion:alert
+faucet|水龙头
+fax|传真
+fence|围栏
+fire|火焰
+fire-extinguisher|灭火器
+fireplace|壁炉
+flashlight|手电筒
+flashlight-off|关闭手电筒
+football|橄榄球|ep:soccer sports-football
+forklift|叉车
+form|表单
+forward|向前播放
+frame|边框
+function|函数
+gamepad|游戏手柄
+gauge|速度表
+glasses|眼镜
+globe-clock|世界时钟
+group|组合
+guitar|吉他
+hd|高清
+helicopter|直升机
+highlight|高亮
+hotel|酒店
+id-card|身份证件
+keyboard-off|关闭键盘
+lasso|套索
+line-height|行高
+line-style|线条样式
+lollipop|棒棒糖
+luggage|行李
+magnet|磁铁
+mailbox|信箱
+markdown|Markdown文档
+memory|内存
+microscope|显微镜
+money|现金
+moped|轻便摩托
+mosque|清真寺
+newspaper|报纸
+nfc|近场通信
+omega|欧米伽
+oven|烤箱
+pentagon|五边形
+person-running|跑步
+person-walking|步行
+phone-missed|未接来电
+pi|圆周率
+piano|钢琴
+picture-in-picture|画中画
+pill|药丸
+thumbtack|图钉|push-pin pushpin pin
+playing-cards|扑克牌
+podium|讲台
+qrcode|二维码|qr-code
+radio|收音机
+recycle|回收
+ribbon|丝带
+robot|机器人
+rotate-left|向左旋转图像
+rotate-right|向右旋转图像
+route|路线
+rss|订阅
+ruler|尺子
+satellite|卫星
+server|服务器
+shield-keyhole|钥匙孔盾牌
+shield-lock|安全锁
+ship|轮船
+shirt|衬衫
+signal|信号
+skull|骷髅
+snooze|稍后提醒
+snowflake|雪花
+sparkle|闪光
+speaker|扬声器
+spray-can|喷雾罐
+sticker|贴纸
+subscript|下标
+subtitles|字幕
+sunrise|日出
+sunset|日落
+superscript|上标
+swords|双剑
+target|目标
+tent|帐篷
+thermometer|温度计
+ticket|票
+tickets|多张票
+timer-off|关闭计时器
+toilet|马桶
+toolbox|工具箱
+tornado|龙卷风
+transgender|跨性别
+tree-deciduous|落叶树
+truck|卡车
+ungroup|取消组合
+vault|保险库
+volcano|火山
+wallpaper|壁纸
+wand|魔杖
+warehouse|仓库
+water|水
+webhook|网络钩子
+wheat|小麦
+wifi-lock|加密无线网络
+window|窗口
+pin-code|数字密码|material-symbols:pin
+hashtag|井号|material-symbols:tag
+futbol|足球|lucide:football sports-soccer
+tennis-ball|网球|ep:baseball sports-tennis
+[跨库补充]
+shape-subtract|图形相减|ph:subtract bi:subtract
+filter-list|筛选列表|bi:filter ion:filter
+mailbox-letter|信箱投递|mdi:mail
+save-to-file|保存到文件|bi:save bi:save2

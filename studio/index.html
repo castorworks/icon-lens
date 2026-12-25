@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IconLens · 图标校对</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/lab.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg
+          viewBox="0 0 36 36"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+        >
+          <path
+            d="M4 13V6Q4 4 6 4H13M23 4H30Q32 4 32 6V13M32 23V30Q32 32 30 32H23M13 32H6Q4 32 4 30V23"
+          />
+          <circle cx="18" cy="18" r="6" /></svg
+        >IconLens
+      </div>
+      <span class="subtitle">图标校对</span>
+      <div class="grow"></div>
+      <span id="local">● 仅限本机</span>
+      <a id="semanticOpen" href="/semantics" target="_blank" rel="noopener">语义审核</a>
+      <button id="labOpen">训练与对比</button>
+      <button id="history">标注库</button
+      ><button
+        id="capture"
+        title="点击后请切换到目标窗口，3 秒后截取 Windows 主屏幕"
+      >
+        截屏 · 3 秒</button
+      ><button id="open">打开截图</button
+      ><button id="save" class="primary" disabled>确认入库</button>
+    </header>
+    <main>
+      <section id="work">
+        <nav>
+          <strong id="file">未打开截图</strong><span id="size"></span>
+          <div class="grow"></div>
+          <button id="selectTool" class="chosen" disabled>选择</button
+          ><button id="add" disabled>＋ 补框</button
+          ><button id="undo" disabled>↶ 撤销</button><i></i>
+          <button id="minus" disabled>−</button
+          ><button id="fit" title="适应窗口" disabled>适应</button
+          ><button id="plus" disabled>＋</button>
+        </nav>
+        <div id="viewport">
+          <div id="board" hidden>
+            <img id="image" draggable="false" /><canvas id="canvas"></canvas>
+          </div>
+          <div id="empty">
+            <div class="upload">
+              <svg
+                width="110"
+                height="86"
+                viewBox="0 0 110 86"
+                fill="none"
+                stroke-width="2"
+              >
+                <rect
+                  x="20"
+                  y="18"
+                  width="66"
+                  height="48"
+                  rx="7"
+                  transform="rotate(-12 53 42)"
+                  stroke="#9eb8bb"
+                  fill="#edf3f5"
+                />
+                <rect
+                  x="26"
+                  y="17"
+                  width="67"
+                  height="50"
+                  rx="7"
+                  stroke="#19354a"
+                  fill="white"
+                />
+                <path d="M27 58L47 38L60 51L71 41L93 62" stroke="#19354a" />
+                <circle cx="72" cy="30" r="5" fill="#6bdbb7" />
+                <circle cx="88" cy="63" r="16" fill="#10785d" />
+                <path d="M88 72V54M81 61L88 54L95 61" stroke="white" />
+              </svg>
+              <h1>拖入截图，开始校对</h1>
+              <p>支持 PNG、JPG 和 WebP，也可以按 Ctrl + V 粘贴</p>
+              <button class="primary" id="choose">选择图片</button
+              ><button id="sample">试用示例截图</button>
+              <p class="hint">
+                点击顶部「截屏」后，3 秒内切换到目标窗口即可截取主屏。
+              </p>
+            </div>
+          </div>
+          <div id="busy" hidden>
+            <span></span><b id="progress">正在识别…</b>
+          </div>
+        </div>
+        <footer>
+          <span id="status">截图仅在本机处理，确认入库后才会保存。</span>
+          <div class="grow"></div>
+          <span id="mouse"></span>
+        </footer>
+      </section>
+      <aside>
+        <div id="editor">
+          <div class="row">
+            <h2>当前图标</h2>
+            <div class="grow"></div>
+            <button id="remove" class="danger" disabled>删除框</button>
+          </div>
+          <div id="placeholder">
+            点击检测框查看候选名称，拖动边角调整位置。漏掉的图标可用「补框」添加。
+          </div>
+          <div id="fields" hidden>
+            <div id="detail">
+              <canvas id="preview" width="132" height="132"></canvas>
+              <div>
+                <strong id="label"></strong>
+                <p id="confidence"></p>
+                <code id="center"></code>
+              </div>
+            </div>
+            <div class="boxgrid" id="coords"></div>
+            <div id="searchWrap">
+              <input
+                autocomplete="off"
+                id="name"
+                placeholder="搜索名称或别名，如 home"
+              />
+              <div id="matches" hidden></div>
+            </div>
+            <div id="suggestions"></div>
+          </div>
+        </div>
+        <div class="row listbar">
+          <h2>全部标注 <span id="count">0</span></h2>
+          <div class="grow"></div>
+          <button id="rerun" disabled>重新识别</button
+          ><button id="export" disabled>导出 JSON</button>
+        </div>
+        <div id="list"></div>
+        <div class="help">Delete 删除 · Ctrl + Z 撤销 · 滚轮缩放</div>
+      </aside>
+    </main>
+    <input
+      type="file"
+      id="input"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    />
+    <dialog id="library">
+      <div class="row">
+        <h2>已确认的截图</h2>
+        <div class="grow"></div>
+        <button id="close">关闭</button>
+      </div>
+      <div id="records"></div>
+    </dialog>
+    <dialog id="captureNotice">
+      <h2>即将截取主屏幕</h2>
+      <p>切换到目标窗口。仅截取一次，不自动入库。</p>
+      <div id="countdown">3</div>
+      <button id="cancelCapture">取消截屏</button>
+    </dialog>
+    <dialog id="lab">
+      <div class="row labTop">
+        <h1>训练与对比</h1>
+        <div class="grow"></div>
+        <span id="labInfo"></span><button id="labClose">返回校对</button>
+      </div>
+      <div id="labScroll">
+        <div class="labSetup">
+          <div class="partitions">
+            <div class="row">
+              <b>已确认截图</b>
+              <div class="grow"></div>
+              <span id="poolSize"></span>
+            </div>
+            <div class="bar"><div id="trainBar"></div></div>
+            <div class="row">
+              <span id="trainCount"></span><span id="testCount"></span>
+              <div class="grow"></div>
+              <small>自动划分约 8∶2</small>
+            </div>
+          </div>
+          <div class="actions">
+            <div class="row">
+              <select id="trainMode" aria-label="训练内容">
+                <option value="both">定位与名称识别</option>
+                <option value="features">仅名称识别</option>
+                <option value="detector">仅 YOLO 定位</option>
+              </select>
+              <button class="primary" id="trainNow" disabled>一键再训练</button>
+            </div>
+            <p id="trainHint">正在加载数据…</p>
+          </div>
+        </div>
+        <section id="versions" hidden>
+          <div class="row versionHead">
+            <span class="activeBadge">当前默认</span>
+            <strong id="currentVersion"></strong>
+            <div class="grow"></div>
+            <button
+              id="historyToggle"
+              aria-expanded="false"
+              aria-controls="versionList"
+            >
+              历史版本
+            </button>
+            <button id="rollback" disabled>回滚上一版</button>
+          </div>
+          <div id="versionStatus" role="status"></div>
+          <div id="versionList" hidden>
+            <p>
+              各版本使用各自的测试集。测试截图不同时，可用「对比当前截图」检查同一张图。
+            </p>
+            <div class="versionTable">
+              <table>
+                <thead>
+                  <tr>
+                    <th>版本</th>
+                    <th>测试图</th>
+                    <th>精确率</th>
+                    <th>召回率</th>
+                    <th>定位且命名正确</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="versionRows"></tbody>
+              </table>
+            </div>
+            <details id="eventsPanel">
+              <summary>最近切换记录</summary>
+              <div id="versionEvents"></div>
+            </details>
+          </div>
+        </section>
+        <section id="ranking" hidden>
+          <div class="row rankHead">
+            <h2>统一评测排行榜</h2>
+            <span id="rankSource"></span>
+            <div class="grow"></div>
+            <button id="rankExport" hidden>导出榜单</button>
+            <button
+              id="rankToggle"
+              aria-controls="rankDetail"
+              aria-expanded="true"
+              hidden
+            >
+              收起榜单
+            </button>
+            <button class="primary" id="rankStart" disabled>
+              一键评测全部版本
+            </button>
+          </div>
+          <p id="rankPlan"></p>
+          <div id="rankProgress" class="row" hidden>
+            <progress id="rankMeter" max="100"></progress
+            ><span id="rankStage"></span>
+          </div>
+          <div id="rankNotice" role="status" hidden></div>
+          <div id="rankDetail" hidden>
+            <div class="row rankPick" id="rankPick">
+              <div class="grow">
+                <strong id="rankWinner"></strong>
+                <p id="rankReason"></p>
+              </div>
+              <button id="rankApply" class="primary">启用推荐模型</button>
+            </div>
+            <div class="versionTable">
+              <table aria-label="同一测试集的模型排行榜">
+                <thead>
+                  <tr>
+                    <th>排名</th>
+                    <th>版本</th>
+                    <th>综合分</th>
+                    <th>召回率</th>
+                    <th>定位且命名正确率</th>
+                    <th>精确率</th>
+                    <th>漏检</th>
+                    <th>误报</th>
+                    <th>中心偏差</th>
+                  </tr>
+                </thead>
+                <tbody id="rankRows"></tbody>
+              </table>
+            </div>
+            <p id="rankRule"></p>
+            <div id="rankErrors"></div>
+          </div>
+        </section>
+        <div class="row runsHead">
+          <h2>训练记录</h2>
+          <select id="runs" aria-label="选择训练记录"></select>
+          <div class="grow"></div>
+          <button id="previewRun" hidden>对比当前截图</button
+          ><button id="downloadReport" hidden>导出报告</button>
+          <button id="activate" class="primary" hidden>启用新模型</button>
+        </div>
+        <section id="runDetail" hidden>
+          <p id="runInfo"></p>
+          <div class="row">
+            <strong id="runStage"></strong
+            ><progress id="runProgress" max="100"></progress
+            ><span id="percent"></span>
+          </div>
+          <details id="logDetail">
+            <summary>查看训练日志</summary>
+            <pre id="log"></pre>
+          </details>
+        </section>
+        <div id="labMessage" role="status"></div>
+        <section id="comparison" hidden>
+          <div class="row">
+            <h2 id="comparisonTitle"></h2>
+            <div class="grow"></div>
+            <select id="testSelect" aria-label="测试截图"></select>
+            <button id="backToReport" hidden>返回测试集</button>
+          </div>
+          <div id="metrics"></div>
+          <div class="row legend">
+            <span id="legend"></span>
+            <div class="grow"></div>
+            <button id="compareZoom">原图尺寸</button>
+          </div>
+          <div class="compareGrid">
+            <div>
+              <div class="row compareLabel">
+                <b id="leftLabel">原模型</b>
+                <div class="grow"></div>
+                <small id="oldText"></small>
+              </div>
+              <div class="view" id="oldView">
+                <canvas id="oldCanvas"></canvas>
+              </div>
+            </div>
+            <div>
+              <div class="row compareLabel">
+                <b id="rightLabel">新模型</b>
+                <div class="grow"></div>
+                <small id="newText"></small>
+              </div>
+              <div class="view" id="newView">
+                <canvas id="newCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+          <div id="diff"></div>
+        </section>
+      </div>
+    </dialog>
+    <script src="/assets/app.js"></script>
+    <script src="/assets/lab.js"></script>
+  </body>
+</html>

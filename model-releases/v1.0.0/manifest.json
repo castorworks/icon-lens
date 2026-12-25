@@ -1,0 +1,12 @@
+{
+  "version": "v1.0.0",
+  "archive": "iconlens-onnx-v1.0.0.zip",
+  "sha256": "74ce2d2364eed27defe3f768a227098948c457366dc562d71db7a80a559cb870",
+  "files": {
+    "detector.onnx": "65262931804763a18b977799163e3e5c00da092a241064f161970a8683628d08",
+    "encoder.onnx": "fe100151d8f7beb48d950296a7de4d417e3c587607dfccd6b9d1b2ec74f0251b",
+    "features.npz": "c100e36e3e009106d0bfe6c4054a23aaf1fa1512297d32dac5c76084436e9c10",
+    "index.npz": "2361b0a85b3d45fdc92b00db581a9218a7e29a256a7d35760b0f529f070b1942",
+    "ranking.json": "9a71ecdbf0364172bd85ba842be2e574c102a0036daabc55fb0c73be3b09405c"
+  }
+}

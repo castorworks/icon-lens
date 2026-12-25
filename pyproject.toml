@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "castorworks-iconlens"
+version = "1.0.0"
+description = "Local screenshot icon detection and naming"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10",
+    "opencv-python>=4.8",
+    "onnxruntime-gpu==1.23.2; (sys_platform == 'win32' or sys_platform == 'linux') and (platform_machine == 'AMD64' or platform_machine == 'x86_64') and python_version < '3.14'",
+    "onnxruntime>=1.21,<2; (sys_platform != 'win32' and sys_platform != 'linux') or (platform_machine != 'AMD64' and platform_machine != 'x86_64') or python_version >= '3.14'",
+    "requests>=2.32,<3",
+    "filelock>=3.13",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "onnxruntime-gpu[cuda,cudnn]==1.23.2; (sys_platform == 'win32' or sys_platform == 'linux') and (platform_machine == 'AMD64' or platform_machine == 'x86_64') and python_version < '3.14'",
+]
+torch = [
+    "torch>=2.7,<3",
+    "torchvision>=0.22",
+    "ultralytics==8.3.230",
+]
+
+[tool.setuptools]
+packages = ["iconlens", "iconlens.core", "iconlens.detection", "iconlens.recognition", "iconlens.configs"]
+package-dir = {"" = "src", "iconlens.configs" = "configs"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+"iconlens.detection" = ["similarity.onnx", "shortlist.onnx"]
+"iconlens.configs" = ["defaults.toml"]
+
+[tool.ruff]
+target-version = "py311"
+src = ["src"]
+extend-exclude = ["datasets", "models", "vendor", "outputs", "runs", "Ultralytics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

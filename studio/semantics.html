@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IconLens · 语义审核</title>
+    <link rel="stylesheet" href="/assets/semantics.css" />
+    <script defer src="/assets/semantics.js"></script>
+    <script defer src="/assets/vision.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/" title="返回图标校对"
+        ><svg
+          viewBox="0 0 36 36"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+        >
+          <path
+            d="M4 13V6Q4 4 6 4H13M23 4H30Q32 4 32 6V13M32 23V30Q32 32 30 32H23M13 32H6Q4 32 4 30V23"
+          />
+          <circle cx="18" cy="18" r="6" /></svg
+        >IconLens</a
+      >
+      <span class="subtitle">语义审核</span>
+      <span class="space"></span><span id="sync">正在读取本机图标库…</span>
+      <button id="jobOpen">后台任务</button
+      ><button id="undo" disabled>↶ 撤销</button>
+      <button id="publish" disabled>更新统一索引</button>
+    </header>
+    <main>
+      <aside>
+        <div class="filters">
+          <div class="row">
+            <strong>审核队列</strong><span class="space"></span
+            ><small id="progress"></small>
+          </div>
+          <input
+            type="search"
+            id="query"
+            placeholder="搜索主名、中文或别名"
+            aria-label="搜索语义"
+          />
+          <div class="row">
+            <select id="status" aria-label="审核状态">
+              <option value="all">全部语义</option>
+              <option value="pending">待确认</option>
+              <option value="ambiguous">有歧义</option>
+              <option value="cross">跨库语义</option>
+              <option value="confirmed">已确认</option>
+            </select>
+            <select id="library" aria-label="来源图标库">
+              <option value="">全部图标库</option>
+            </select>
+          </div>
+        </div>
+        <div class="row selectbar">
+          <label><input id="pageCheck" type="checkbox" /> 本页全选</label>
+          <span class="space"></span
+          ><button class="link" id="clear">清空选择</button>
+        </div>
+        <div id="queue" aria-live="polite">正在载入图标目录…</div>
+        <div class="row pager">
+          <button id="prev" aria-label="上一页">‹</button
+          ><small id="range"></small
+          ><button id="next" aria-label="下一页">›</button>
+        </div>
+        <div class="batch">
+          <button class="visionButton" id="visionBatch" disabled>
+            AI 批量审核
+          </button>
+          <div class="row">
+            <b id="selectedCount">已选 0 项</b><span class="space"></span>
+            <button id="merge" disabled>合并</button
+            ><button id="confirmBatch" class="primary" disabled>
+              批量确认
+            </button>
+          </div>
+        </div>
+      </aside>
+      <section>
+        <div id="empty">正在准备横向对照…</div>
+        <div id="work" hidden>
+          <div class="title row">
+            <div>
+              <div class="row">
+                <h1 id="name"></h1>
+                <span id="badge"></span>
+              </div>
+              <div id="meta"></div>
+            </div>
+            <span class="space"></span
+            ><button class="visionButton" id="visionOne">AI 审核</button
+            ><button id="rename">改名</button
+            ><button id="split" disabled>拆分</button
+            ><button id="move" disabled>迁移</button>
+            <button id="confirm" class="primary">确认语义</button>
+          </div>
+          <div id="related"></div>
+          <div id="visionNote" hidden></div>
+          <div class="panel">
+            <div class="row tools">
+              <strong>图标库对照</strong><small id="coverage"></small
+              ><span class="space"></span>
+              <button class="link" id="reset" disabled>取消选择</button>
+              <select id="size" aria-label="预览大小">
+                <option value="32">32 px</option>
+                <option value="48">48 px</option>
+                <option value="64">64 px</option>
+              </select>
+            </div>
+            <div id="matrix"></div>
+            <div class="tip">
+              点击图标选择变体，点击库名选择整列。勾选左侧多个语义可合并或批量确认。
+            </div>
+          </div>
+          <div class="inspect row">
+            <div class="preview"><img id="preview" alt="" /></div>
+            <div>
+              <small id="origin"></small>
+              <h2 id="original"></h2>
+              <small id="style"></small>
+            </div>
+            <span class="space"></span>
+            <div class="alias">
+              <small>别名与来源名称</small>
+              <div id="aliases"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <h2 id="modalTitle"></h2>
+        <p id="description"></p>
+        <div id="fields"></div>
+        <div class="error" id="formError" role="alert"></div>
+        <div class="row">
+          <span class="space"></span
+          ><button type="button" id="cancel">取消</button
+          ><button class="primary" id="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="visionDialog">
+      <form id="visionForm">
+        <div class="row">
+          <h2>创建后台审核任务</h2>
+          <span class="space"></span><small>deepseek-flash · 图文</small>
+        </div>
+        <p id="visionScope"></p>
+        <div class="settingsGroup">
+          <label
+            ><input type="checkbox" id="visionDouble" checked />独立复审 ·
+            换序核对，不提供初审结论</label
+          >
+          <label
+            ><input type="checkbox" id="visionCorrect" />自动纠错 · 两轮均 ≥ 95%
+            且目标和变体一致时迁移</label
+          >
+          <label
+            ><input type="checkbox" id="visionAuto" />自动确认 · 仅无歧义且自评
+            ≥ 95% 的通过项</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              id="visionForce"
+            />重新初审，忽略本机缓存</label
+          >
+        </div>
+        <details id="pricing">
+          <summary>费用估算 · 每百万 Token 单价（可选）</summary>
+          <div class="rates">
+            <label
+              >币种<select id="currency">
+                <option>CNY</option>
+                <option>USD</option>
+                <option>EUR</option>
+              </select></label
+            >
+            <label
+              >输入<input
+                type="number"
+                min="0"
+                step="any"
+                id="inRate"
+                placeholder="未设置"
+            /></label>
+            <label
+              >命中缓存<input
+                type="number"
+                min="0"
+                step="any"
+                id="hitRate"
+                placeholder="同输入"
+            /></label>
+            <label
+              >输出<input
+                type="number"
+                min="0"
+                step="any"
+                id="outRate"
+                placeholder="未设置"
+            /></label>
+          </div>
+          <small
+            >优先使用网关带币种的金额。未提供单价且网关未返回金额时，仅统计用量。</small
+          >
+        </details>
+        <p id="requestCount"></p>
+        <small
+          >将选中语义的图标拼图、来源 ID、名称和分类发送到
+          aiapi.un-net.com。关闭页面仍会继续请求并可能计费。自动操作可撤销，合并、拆分新类和改名需要手动采纳。</small
+        >
+        <div id="visionError" class="error" role="alert"></div>
+        <div class="row">
+          <span class="space"></span
+          ><button type="button" id="visionClose">取消</button
+          ><button class="primary" id="visionStart">启动后台审核</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="jobDialog">
+      <div class="row">
+        <h2>后台审核</h2>
+        <span class="space"></span
+        ><select id="jobHistory" aria-label="任务历史"></select
+        ><button id="jobClose">关闭</button>
+      </div>
+      <div id="jobError" class="error" role="alert"></div>
+      <div id="noJobs">暂无任务。选择语义或筛选队列后，点击 AI 审核。</div>
+      <div id="jobBody" hidden>
+        <div class="row jobControls">
+          <b id="jobState"></b><span id="jobProgress"></span
+          ><span class="space"></span> <button id="jobPause">暂停</button
+          ><button id="jobResume" class="primary">继续审核</button>
+          <button id="jobRetry">重试失败项</button
+          ><button id="jobCancel">取消任务</button>
+        </div>
+        <progress id="jobBar" value="0" max="100"></progress>
+        <div id="jobLive"></div>
+        <div class="metrics" id="jobMetrics"></div>
+        <div class="row">
+          <div id="jobBill"></div>
+          <span class="space"></span
+          ><button id="editPrice" class="link">补录单价</button>
+        </div>
+        <small id="jobSummary"></small>
+        <div><small id="allCosts"></small></div>
+        <div class="row listNav">
+          <strong>审核明细</strong
+          ><label><input id="jobFailed" type="checkbox" />仅失败</label
+          ><span class="space"></span><button id="jobPrev">上一页</button
+          ><small id="jobRange"></small><button id="jobNext">下一页</button>
+        </div>
+        <div id="jobItems"></div>
+      </div>
+    </dialog>
+    <dialog id="priceDialog">
+      <form id="priceForm">
+        <h2>按单价重算本任务</h2>
+        <p>
+          请填写每百万 Token
+          的价格。仅重算有用量的估算值和待核价记录，保留网关实报金额，不会再次请求模型。
+        </p>
+        <div id="rateInputs"></div>
+        <div class="error" id="priceError" role="alert"></div>
+        <div class="row">
+          <span class="space"></span
+          ><button type="button" id="priceCancel">取消</button
+          ><button class="primary">保存并重算</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
